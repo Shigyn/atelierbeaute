@@ -232,3 +232,14 @@ a { color: inherit; }
   .brin path { animation: none; stroke-dashoffset: 0; }
   .brin .feuille { fill: rgba(138, 154, 120, .35); }
 }
+
+/* SEO (04/12) : liens internes et textes des pages thematiques */
+.univers-lien { display: inline-block; margin-top: 10px; color: var(--sauge-fonce); font-weight: 500; text-decoration: underline; text-decoration-color: var(--miel); text-underline-offset: 4px; }
+.pied-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 10px 0; font-size: .92rem; }
+.pied-liens a { color: inherit; text-underline-offset: 3px; }
+.texte-seo { max-width: 860px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) var(--bord); }
+.texte-seo h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin: 0 0 14px; }
+.texte-seo h2 + p, .texte-seo p { color: var(--doux); }
+.texte-seo ol, .texte-seo ul { padding-left: 1.2em; color: var(--doux); }
+.texte-seo li { margin: 6px 0; }
+.texte-seo li b { color: var(--encre); font-weight: 500; }

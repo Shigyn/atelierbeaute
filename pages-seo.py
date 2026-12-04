@@ -30,6 +30,18 @@ FAQ_ZONE = [
     ('Quels sont les horaires ?', 'Lundi de 14 h à 18 h 30, mardi et vendredi de 9 h à 18 h, jeudi de 9 h à 17 h 30, samedi de 9 h à 15 h. Fermé le mercredi et le dimanche.'),
 ]
 
+FAQ_MARIAGE = [
+    ('Faites-vous un essai avant le mariage ?', 'Oui : un essai coiffure et maquillage avant le jour J, pour caler ensemble la coiffure, le maquillage et le timing.'),
+    ('Coiffez-vous aussi les proches de la mariée ?', 'Oui : mamans, témoins, demoiselles d’honneur et enfants, le même matin, sur le lieu de préparation.'),
+    ('Combien coûte une coiffure de mariée ?', 'Le prix dépend de la coiffure, du maquillage et du nombre de personnes : Aude vous fait un devis après un premier échange.'),
+    ('Quand réserver ?', 'Le plus tôt possible : les samedis de la saison des mariages partent vite.'),
+]
+FAQ_SOINS = [
+    ('Un soin du visage à domicile, comment ça se passe ?', 'Aude installe son matériel chez vous ; vous n’avez qu’à vous allonger. Comptez de 30 minutes à 1 h 30 selon le rituel.'),
+    ('Quel soin choisir ?', 'Le Rituel Douceur pour une première fois ou une peau stressée, le Cocon Miel pour le soin signature, Défense Urbaine pour un teint terne, Éclat de la Ruche pour nourrir en profondeur.'),
+    ('Faites-vous l’épilation des sourcils ?', 'Oui : épilation et création de sourcils, adaptées à la forme de votre visage.'),
+]
+
 PAGES = [
     dict(chemin='prestations/', titre='Coiffure, soins du visage, maquillage et ongles à domicile près de Genlis | L’Atelier de la Beauté',
          description='Coupe, couleur, balayage, soins du visage aux trésors de la ruche, maquillage de mariée et semi-permanent : toutes les prestations d’Aude, à domicile autour de Genlis.',
@@ -46,9 +58,34 @@ PAGES = [
          sur='À domicile', h1='Coiffeuse et esthéticienne à domicile à Genlis',
          intro='Pas de trajet, pas d’attente : Aude vient chez vous avec son matériel, dans tout le secteur de Genlis.',
          blocs=[('section', 'zone', None), ('section', 'avis', None), ('section', 'contact', None)], faq=FAQ_ZONE, fil='À domicile'),
+    dict(chemin='coiffure-maquillage-mariage/', titre='Coiffure et maquillage de mariée à domicile, Genlis et Côte-d’Or | L’Atelier de la Beauté',
+         description='Coiffure et maquillage de la mariée et de ses proches, avec essai avant le jour J, sur votre lieu de préparation autour de Genlis (Côte-d’Or). Devis sur demande.',
+         sur='Mariage', h1='Coiffure et maquillage de mariée, chez vous',
+         intro='Le matin du mariage, Aude vient sur votre lieu de préparation et s’occupe de la mariée et de ses proches.',
+         blocs=[('texte', '''<h2>Comment ça se passe</h2>
+<ol>
+<li><b>Un premier échange</b> : votre robe, le style voulu, le nombre de personnes à coiffer et maquiller.</li>
+<li><b>L’essai</b> : coiffure et maquillage testés avant le jour J, pour être sûre du résultat.</li>
+<li><b>Le jour J</b> : Aude arrive avec tout son matériel sur votre lieu de préparation, chez vous ou à la salle.</li>
+</ol>
+<h2>Pour la mariée et ses proches</h2>
+<p>Chignon, coiffure bouclée, tresses, maquillage lumineux qui tient toute la journée : pour la mariée, mais aussi les mamans, les témoins et les enfants d’honneur. Tout le monde est prêt au même endroit, sans courir d’un salon à l’autre.</p>''', None), ('section', 'realisations', None), ('section', 'avis', None)], faq=FAQ_MARIAGE, fil='Mariage'),
+    dict(chemin='soins-visage-domicile/', titre='Soins du visage et esthéticienne à domicile près de Genlis | L’Atelier de la Beauté',
+         description='Soins du visage aux trésors de la ruche (dès 39 €), massage crânien, épilation et création de sourcils, semi-permanent : une esthéticienne à domicile autour de Genlis.',
+         sur='Esthétique à domicile', h1='Soins du visage et esthétique à domicile',
+         intro='Un vrai moment de détente sans sortir de chez vous : Aude apporte la cabine dans votre salon.',
+         blocs=[('section', 'rituels', None), ('texte', '''<h2>Les autres soins</h2>
+<ul>
+<li><b>Massage crânien et massage du dos</b>, pour relâcher les tensions.</li>
+<li><b>Épilation et création de sourcils</b>, selon la forme de votre visage.</li>
+<li><b>Vernis semi-permanent</b> mains (40 €) et pieds (37 €).</li>
+<li><b>Morphoconseil</b> : la coupe et les couleurs qui vous vont vraiment.</li>
+</ul>''', None), ('section', 'avis', None)], faq=FAQ_SOINS, fil='Soins du visage'),
 ]
 
 NL = '\n'
+import datetime
+JOUR = datetime.date.today().isoformat()
 
 # ------------------------------------------------------------------ outils
 def element(html, tag, ident):
@@ -63,8 +100,10 @@ def element(html, tag, ident):
         pos = n.end()
     return html[m.start():html.index('>', pos) + 1]
 
+AUTRES = ('soins-visage-domicile/', 'coiffure-maquillage-mariage/')
+
 def pages_cibles():
-    return set(v.split('#')[0] for v in MENU.values())
+    return set(v.split('#')[0] for v in MENU.values()) | set(AUTRES)
 
 def reecrire_liens(bloc, prefixe):
     """Ancres devenues pages -> prefixe + page ; pages deja relatives -> prefixe + page ; ancres de l'accueil -> prefixe + ancre."""
@@ -134,6 +173,9 @@ for p in PAGES:
 
     blocs = []
     for tag, ident, enveloppe in p['blocs']:
+        if tag == 'texte':
+            blocs.append('  <section class="texte-seo revele">' + NL + ident + NL + '  </section>')
+            continue
         b = element(src, tag, ident)
         b = ('  <section class="%s">' % enveloppe + NL + '    ' + b + NL + '  </section>') if enveloppe else '  ' + b
         blocs.append(reecrire_liens(b, r))
@@ -144,8 +186,10 @@ for p in PAGES:
               + '    <h1>%s</h1>' % p['h1'] + NL
               + '    <p>%s</p>' % p['intro'] + NL
               + '    ' + CTA + NL + '  </header>')
-    fin = corps_fin.replace('src="app.js', 'src="%sapp.js' % r)
+    fin = reecrire_liens(corps_fin, r).replace('src="app.js', 'src="%sapp.js' % r)
     blocs = [b.replace('src="photos/', 'src="%sphotos/' % r) for b in blocs]
+    debut = debut.replace('src="photos/', 'src="%sphotos/' % r)
+    fin = fin.replace('src="photos/', 'src="%sphotos/' % r)
     html = (h + '</head>' + NL + debut + '<main id="haut">' + NL + entete + NL + NL
             + (NL + NL).join(blocs) + NL + NL + faq_html(p['faq']) + NL + fin)
     ecrire(os.path.join(ICI, p['chemin'], 'index.html'), html)
@@ -154,7 +198,7 @@ for p in PAGES:
 urls = [SITE] + [SITE + p['chemin'] for p in PAGES]
 ecrire(os.path.join(ICI, 'sitemap.xml'),
        '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL
-       + NL.join('  <url><loc>%s</loc></url>' % u for u in urls) + NL + '</urlset>' + NL)
+       + NL.join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (u, JOUR) for u in urls) + NL + '</urlset>' + NL)
 
 robots = ('# Apercu : site cache aux moteurs. A la mise en ligne, mettre APERCU = False dans pages-seo.py.' + NL
           + 'User-agent: *' + NL + 'Disallow: /' + NL) if APERCU else ('User-agent: *' + NL + 'Allow: /' + NL)
@@ -164,13 +208,13 @@ h404 = entete_page('Page introuvable | ' + re.search(r'<title>(.*?)</title>', he
                    'Cette page n’existe pas ou a changé d’adresse.', None, DOSSIER)
 if '<meta name="robots"' not in h404:
     h404 = h404.replace('<title>', '<meta name="robots" content="noindex">' + NL + '<title>', 1)
-debut404 = reecrire_liens(corps_debut, DOSSIER)
+debut404 = reecrire_liens(corps_debut, DOSSIER).replace('src="photos/', 'src="%sphotos/' % DOSSIER)
 html404 = (h404 + '</head>' + NL + debut404 + '<main id="haut">' + NL
            + '  <header class="page-entete page-404">' + NL
            + '    <p class="%s">Erreur 404</p>' % ETIQUETTE + NL
            + '    <h1>Cette page n’existe pas</h1>' + NL
            + '    <p>Le lien est peut-être ancien, ou la page a changé d’adresse.</p>' + NL
            + '    <a class="%s" href="%s">Revenir à l’accueil</a>' % (BOUTON_404, DOSSIER) + NL
-           + '  </header>' + NL + corps_fin.replace('src="app.js', 'src="%sapp.js' % DOSSIER))
+           + '  </header>' + NL + reecrire_liens(corps_fin, DOSSIER).replace('src="photos/', 'src="%sphotos/' % DOSSIER).replace('src="app.js', 'src="%sapp.js' % DOSSIER))
 ecrire(os.path.join(ICI, '404.html'), html404)
 print('%d pages + accueil, sitemap.xml, robots.txt, 404.html' % len(PAGES))

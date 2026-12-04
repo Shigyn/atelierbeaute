@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shigyn.github.io/atelierbeaute/</loc></url>
-  <url><loc>https://shigyn.github.io/atelierbeaute/prestations/</loc></url>
-  <url><loc>https://shigyn.github.io/atelierbeaute/tarifs/</loc></url>
-  <url><loc>https://shigyn.github.io/atelierbeaute/coiffeuse-domicile-genlis/</loc></url>
+  <url><loc>https://shigyn.github.io/atelierbeaute/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://shigyn.github.io/atelierbeaute/prestations/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://shigyn.github.io/atelierbeaute/tarifs/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://shigyn.github.io/atelierbeaute/coiffeuse-domicile-genlis/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://shigyn.github.io/atelierbeaute/coiffure-maquillage-mariage/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://shigyn.github.io/atelierbeaute/soins-visage-domicile/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
